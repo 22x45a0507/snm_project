@@ -9,7 +9,7 @@ from io import BytesIO
 import mysql.connector 
 # mydb=mysql.connector.connect(user='root',host='localhost',password='root',database='snm',)
 from mysql.connector import (connection)
-mydb=connection.MySQLConnection(user='root',host='localhost',password='(@Rose7:)',database='snm089',)
+mydb=connection.MySQLConnection(user='flaskuser',host='localhost',password='(@Rose7:)',database='flaskdb',)
 
 
 app=Flask(__name__)
@@ -487,4 +487,5 @@ def logout():
     else:
         flash('pls login to logout')
         return redirect(url_for('login'))
-app.run(debug=True,use_reloader=True)
+if __name__=='__main__':
+    app.run()
